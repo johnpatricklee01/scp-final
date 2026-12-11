@@ -2,7 +2,7 @@
 
 An SCP Foundation textbased adventure for CYSE 130, Fall 2026. 
 
-# NOTICE - COULD NOT ESABLISH CONTACT WITH OTHER GROUP MEMBERS WHEN STARTING WORK - THIS SUBMISSION ONLY INCLUDES THREE MEMBERS
+# NOTICE - We were unable to establish contact with the remaining assigned group members when work began. This submission includes contributions from the three students listed below. Check Canvas Group 3 page for proof of lack of communication
 
 ## Team members
 - Jack Lee
