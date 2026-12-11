@@ -21,14 +21,26 @@ def run_game():
 
     # creates the starting player information and game progress 
     state = GameState()
+    data = None
 
     # keeps asking until a player loads or creates a new game
     if ask_choice("New game or load? (new/load): ", {"new", "load"}) == "load":
         data = load_game()
 
         # restores starting saving if avaiable, otherwise creates fresh game
-        if data is not None:
+    if data is not None:
             state.restore(data)
+    else:
+            # select a name when starting a fresh game
+        while True:
+            name = input("Enter your name agent: ").strip()
+
+            if name != "":
+                state.player.name = name 
+                break
+
+            print("Please enter a name")
+        
 
     # keeps the menu running while player health > 0        
     while state.player.health > 0:
@@ -104,4 +116,4 @@ def run_game():
             return
 
     # womp womp you died 
-    print("ENDING D - LOST CONTACT: Agent Robin is listed as missing. Site-47 remains under lockdown.")
+    print(f"ENDING D - LOST CONTACT: Agent {state.player.name} is listed as missing. Site-47 remains under lockdown.")
