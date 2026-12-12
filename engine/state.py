@@ -5,7 +5,9 @@ class Player:
     #initalizes Player starting values 
     def __init__(self, name, health, inventory):
         self.name = name
+        #Store the player's current health
         self.health = health
+        #Store items collected by the player
         self.inventory = inventory
 
     # prints players name, health and inventory
@@ -26,8 +28,10 @@ class GameState:
     # creates a new player with default hp and no items
     # sets starting location to lobby and clears objective flags
     def __init__(self):
+        #Start the player with 100 health and no items
         self.player = Player("Agent Robin", 100, [])
         self.current_scene = "lobby"
+        #All objectives are incomplete at the start
         self.flags = {"power": False, "evidence": False, "rescued": False}
 
     # collects player information as a dictionary which can be stored as JSON
