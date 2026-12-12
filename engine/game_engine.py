@@ -11,7 +11,7 @@ from security.save_load import save_game, load_game
 # main function to run the menu and handle player choices
 def run_game():
 
-    # runs the intro and exploain the goals
+    # runs the intro and explains the goals
     print("=" * 54)
     print("SCP FOUNDATION // SITE-47 // PROTOCOL ZERO")
     print("SECURE. CONTAIN. PROTECT.")
@@ -27,7 +27,7 @@ def run_game():
     if ask_choice("New game or load? (new/load): ", {"new", "load"}) == "load":
         data = load_game()
 
-        # restores starting saving if avaiable, otherwise creates fresh game
+        # restores starting saving if available, otherwise creates fresh game
     if data is not None:
             state.restore(data)
     else:
@@ -35,6 +35,7 @@ def run_game():
         while True:
             name = input("Enter your name agent: ").strip()
 
+            #Prevent the player from using a blank name
             if name != "":
                 state.player.name = name 
                 break
@@ -44,17 +45,20 @@ def run_game():
 
     # keeps the menu running while player health > 0        
     while state.player.health > 0:
+        #Retrieve the information for the current location
         scene = SCENES[state.current_scene]
         print(f"\n{scene['title']}\n{scene['description']}")
         print("1. Move  2. Talk  3. Inventory/status  4. Use item")
         print("5. Local action  6. Save  7. Quit")
+        #Check if the player has an empty inventory
         choice = ask_int("Choice: ", 1, 7)
 
-        # displays avaiable movment and updates player location
+        # displays available movement and updates player location
         if choice == 1:
             for index, destination in enumerate(scene["exits"], 1):
                 print(f"{index}. {SCENES[destination]['title']}")
             destination = ask_int("Destination: ", 1, len(scene["exits"]))
+            #Subtract 1 since list indexing starts at 0
             state.current_scene = scene["exits"][destination - 1]
 
         # Talk to NPCS at current location    
@@ -75,6 +79,7 @@ def run_game():
         # lets player select and use items from inventory
         elif choice == 4:
             items = state.player.inventory
+            #Check if the player has an empty inventory
             if not items:
                 print("Inventory is empty.")
             else:
@@ -94,12 +99,15 @@ def run_game():
             else:
                 print("1. Emergency extraction  2. Confirm containment  3. Extract researcher  4. Cancel")
                 ending = ask_int("Evacuation choice: ", 1, 4)
+                #Escaping requires a Level 3 keycard
                 if ending == 1 and "Level 3 keycard" in state.player.inventory:
                     print(ENDINGS["escape"])
                     return
+                #Check if the containment objective is complete
                 elif ending == 2 and state.flags["evidence"]:
                     print(ENDINGS["evidence"])
                     return
+                #Check if the researcher has been rescued
                 elif ending == 3 and state.flags["rescued"]:
                     print(ENDINGS["rescue"])
                     return
