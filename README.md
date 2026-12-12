@@ -12,6 +12,16 @@ An SCP Foundation textbased adventure for CYSE 130, Fall 2026.
 ## Run
 Python 3, no external dependencies. From this folder run `python main.py` (or `python3 main.py`). Choose new or load. Numbered menus let you move, talk, inspect inventory, use items, attempt local actions, save, or quit.
 
+## Player Customization
+Starting a new game allows players to choose their own name. Blank names are rejected, and the
+player is prompted again until a valid name is entered.
+
+## Starting Player Stats
+- Health: 100 HP
+- Inventory: Empty
+- Starting location: Security Checkpoint
+- Objective flags: All incomplete
+
 ## Required content checklist
 
 ### Paths and endings
